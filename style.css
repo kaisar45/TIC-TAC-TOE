@@ -1,0 +1,445 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #26335f,
+            #101426 60%
+        );
+
+    color: white;
+}
+
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 20px;
+}
+
+
+.screen {
+    display: none;
+}
+
+
+.screen.active {
+    display: block;
+}
+
+
+/* =========================
+   MENU
+========================= */
+
+#menuScreen {
+    text-align: center;
+
+    padding: 40px 20px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+
+.game-logo {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+
+#menuScreen h1 {
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+
+.subtitle {
+    color: #aeb7d0;
+
+    margin-bottom: 35px;
+}
+
+
+/* Mode buttons */
+
+.mode-buttons {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+.mode-btn {
+    width: 100%;
+
+    padding: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+.mode-btn:hover {
+    transform: translateY(-3px);
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border-color: #7c8cff;
+}
+
+
+.button-icon {
+    font-size: 32px;
+}
+
+
+.mode-btn strong {
+    display: block;
+
+    font-size: 18px;
+
+    margin-bottom: 5px;
+}
+
+
+.mode-btn small {
+    color: #aeb7d0;
+}
+
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+#gameScreen {
+    text-align: center;
+}
+
+
+.game-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+
+.game-header h1 {
+    font-size: 30px;
+}
+
+
+.small-btn {
+    border: none;
+
+    padding: 9px 13px;
+
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.small-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+
+.mode-text {
+    color: #aeb7d0;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   SCOREBOARD
+========================= */
+
+.scoreboard {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+.score-card {
+    padding: 15px 10px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.07);
+}
+
+
+.score-card span {
+    font-size: 20px;
+}
+
+
+.score-card p {
+    font-size: 13px;
+
+    color: #aeb7d0;
+
+    margin: 5px 0;
+}
+
+
+.score-card strong {
+    font-size: 25px;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    min-height: 30px;
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   BOARD
+========================= */
+
+.board {
+    width: min(90vw, 430px);
+
+    aspect-ratio: 1;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    padding: 10px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.05);
+}
+
+
+.cell {
+    border: none;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    color: white;
+
+    font-size: clamp(45px, 10vw, 75px);
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.15s;
+}
+
+
+.cell:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+
+    transform: scale(1.03);
+}
+
+
+.cell:disabled {
+    cursor: default;
+}
+
+
+/* X */
+
+.cell.x {
+    color: #ff6b8a;
+}
+
+
+/* O */
+
+.cell.o {
+    color: #6bdcff;
+}
+
+
+/* Winning cells */
+
+.cell.winner {
+    animation: winnerPulse 0.8s infinite alternate;
+}
+
+
+@keyframes winnerPulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+    margin-top: 20px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+.result h2 {
+    margin-bottom: 15px;
+}
+
+
+.result button {
+    padding: 12px 25px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #6f7cff;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.result button:hover {
+    transform: scale(1.05);
+}
+
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .container {
+        padding: 12px;
+    }
+
+
+    #menuScreen {
+        padding: 30px 15px;
+    }
+
+
+    #menuScreen h1 {
+        font-size: 34px;
+    }
+
+
+    .game-header h1 {
+        font-size: 23px;
+    }
+
+
+    .small-btn {
+        font-size: 12px;
+
+        padding: 8px 10px;
+    }
+
+}

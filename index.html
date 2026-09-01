@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MODE SELECTION SCREEN
+    ========================== -->
+
+    <main class="container">
+
+        <section id="menuScreen" class="screen active">
+
+            <div class="game-logo">
+                <span>✕</span>
+                <span>⭕</span>
+            </div>
+
+            <h1>Tic Tac Toe</h1>
+
+            <p class="subtitle">
+                Choose your game mode
+            </p>
+
+            <div class="mode-buttons">
+
+                <button class="mode-btn" id="oneVsOneBtn">
+                    <span class="button-icon">👥</span>
+
+                    <div>
+                        <strong>1 vs 1</strong>
+                        <small>Play against a friend</small>
+                    </div>
+                </button>
+
+                <button class="mode-btn" id="aiBtn">
+                    <span class="button-icon">🤖</span>
+
+                    <div>
+                        <strong>Human vs AI</strong>
+                        <small>Challenge the unbeatable AI</small>
+                    </div>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GAME SCREEN
+        ========================== -->
+
+        <section id="gameScreen" class="screen">
+
+            <div class="game-header">
+
+                <button id="backBtn" class="small-btn">
+                    ← Menu
+                </button>
+
+                <h1>Tic Tac Toe</h1>
+
+                <button id="restartBtn" class="small-btn">
+                    ↻ Restart
+                </button>
+
+            </div>
+
+
+            <!-- Game Mode -->
+
+            <p id="modeText" class="mode-text">
+                1 vs 1
+            </p>
+
+
+            <!-- Scoreboard -->
+
+            <div class="scoreboard">
+
+                <div class="score-card player-x">
+
+                    <span>❌</span>
+
+                    <p id="playerXName">
+                        Player X
+                    </p>
+
+                    <strong id="scoreX">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="score-card draws">
+
+                    <span>🤝</span>
+
+                    <p>Draws</p>
+
+                    <strong id="scoreDraw">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="score-card player-o">
+
+                    <span>⭕</span>
+
+                    <p id="playerOName">
+                        Player O
+                    </p>
+
+                    <strong id="scoreO">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Turn Indicator -->
+
+            <div id="status" class="status">
+                Player X's turn
+            </div>
+
+
+            <!-- Game Board -->
+
+            <div id="board" class="board">
+
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+
+            </div>
+
+
+            <!-- Result -->
+
+            <div id="result" class="result hidden">
+
+                <h2 id="resultTitle">
+                    Player X Wins!
+                </h2>
+
+                <button id="nextRoundBtn">
+                    Next Round
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
